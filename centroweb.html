@@ -588,16 +588,213 @@
         </div>
     </footer>
 
-    <!-- BOTÓN FLOTANTE WHATSAPP -->
-    <a href="https://wa.me/524427128200?text=Hola,%20me%20interesa%20el%20servicio%20de%20Gestión%20de%20Reputación%20en%20Google%20Maps" 
-       target="_blank"
-       aria-label="Contactar por WhatsApp"
-       class="fixed bottom-6 right-6 z-50 bg-whatsapp hover:bg-emerald-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300 group">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-        <span class="absolute right-20 bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-md pointer-events-none">
-            ¡Escríbenos por WhatsApp!
-        </span>
-    </a>
+    <!-- WHATSAPP FLOTANTE A LA IZQUIERDA + GOTA GPS Y CAJÓN DE DUDAS A LA DERECHA -->
+<style>
+  @keyframes cwFloatPin {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .cw-pin-float {
+    animation: cwFloatPin 2.6s ease-in-out infinite;
+  }
+
+  .cw-pin-float:hover {
+    animation-play-state: paused;
+  }
+
+  #cw-drawer-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  #cw-drawer-body::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 999px;
+  }
+</style>
+
+<!-- IZQUIERDA: Botón flotante de WhatsApp -->
+<a
+  href="https://wa.me/524427128200?text=Hola,%20me%20interesa%20el%20servicio%20de%20Gesti%C3%B3n%20de%20Reputaci%C3%B3n%20en%20Google%20Maps"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp"
+  class="fixed bottom-6 left-6 z-50 bg-whatsapp hover:bg-emerald-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300 group"
+>
+  <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+  <span class="hidden sm:block absolute left-20 bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-md pointer-events-none">
+    ¡Escríbenos por WhatsApp!
+  </span>
+</a>
+
+<!-- DERECHA: Botón flotante tipo gota GPS con movimiento -->
+<button
+  id="cw-gps-trigger"
+  type="button"
+  onclick="cwToggleDrawer()"
+  aria-label="Abrir preguntas rápidas"
+  class="cw-pin-float fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 pl-2.5 pr-4 py-2.5 rounded-full bg-google-blue hover:bg-blue-700 text-white font-bold text-sm shadow-2xl border-2 border-white cursor-pointer transition-colors"
+>
+  <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
+    <svg class="w-5 h-5" viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M18 3 C11.6 3 6.5 8.1 6.5 14.5 C6.5 22.8 18 33 18 33 C18 33 29.5 22.8 29.5 14.5 C29.5 8.1 24.4 3 18 3 Z" fill="#EA4335"/>
+      <circle cx="18" cy="14.2" r="4.8" fill="#FFFFFF"/>
+    </svg>
+  </span>
+  <span>Dudas rápidas</span>
+</button>
+
+<!-- DERECHA: Cajón de preguntas pre-hechas con cierre "X" siempre visible abajo -->
+<div
+  id="cw-faq-drawer"
+  class="hidden fixed bottom-24 right-6 z-50 w-[330px] max-w-[calc(100vw-3rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col"
+>
+  <!-- Encabezado -->
+  <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+    <div>
+      <p class="text-sm font-bold leading-tight">CentroWeb · Google Maps</p>
+      <p class="text-xs text-slate-300">Elige una duda sobre tu perfil</p>
+    </div>
+    <button
+      type="button"
+      onclick="cwRenderNode('inicio', null)"
+      class="text-xs font-semibold bg-google-blue hover:bg-blue-700 px-2.5 py-1 rounded-lg cursor-pointer"
+    >
+      Menú
+    </button>
+  </div>
+
+  <!-- Historial -->
+  <div id="cw-drawer-body" class="p-3.5 max-h-56 overflow-y-auto flex flex-col gap-2.5 bg-slate-50"></div>
+
+  <!-- Opciones -->
+  <div id="cw-drawer-options" class="p-3 bg-white border-t border-slate-100 flex flex-col gap-1.5"></div>
+
+  <!-- Barra inferior fija con "X" siempre visible para cerrar -->
+  <div class="px-3.5 py-2.5 bg-slate-100 border-t border-slate-200 flex items-center justify-between">
+    <span class="text-xs font-semibold text-slate-700">Cerrar ventana</span>
+    <button
+      type="button"
+      onclick="cwCloseDrawer()"
+      aria-label="Cerrar panel de preguntas"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-google-red text-white text-xs font-bold cursor-pointer transition-colors"
+    >
+      <span>✕</span>
+      <span>Cerrar</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const cwNodes = {
+    inicio: {
+      msg: "¡Hola! Selecciona qué te gustaría revisar sobre el perfil de tu negocio en Google Maps:",
+      opts: [
+        { label: "💰 Precios ($350/mes y $600 setup)", to: "precios" },
+        { label: "📱 ¿Tengo que saber de computadora?", to: "tecnologia" },
+        { label: "⭐ ¿Cómo funcionan las reseñas y el QR?", to: "resenas" },
+        { label: "📲 Hablar por WhatsApp", to: "whatsapp" }
+      ]
+    },
+    precios: {
+      msg: "El plan mensual es de $350 MXN/mes (cancela o pausa cuando gustes) y la configuración inicial única es de $600 MXN para dejar listo tu perfil.",
+      opts: [
+        { label: "⭐ ¿Qué incluye la gestión del perfil?", to: "resenas" },
+        { label: "📲 Contratar por WhatsApp", to: "whatsapp" },
+        { label: "⬅️ Ver otras dudas", to: "inicio" }
+      ]
+    },
+    tecnologia: {
+      msg: "No necesitas saber de tecnología ni usar computadora. Te entregamos el QR para tu mostrador y nosotros respondemos las reseñas de tu perfil en 24-48 hrs.",
+      opts: [
+        { label: "💰 Ver precios", to: "precios" },
+        { label: "📲 Iniciar por WhatsApp", to: "whatsapp" },
+        { label: "⬅️ Ver otras dudas", to: "inicio" }
+      ]
+    },
+    resenas: {
+      msg: "Tus clientes escanean el QR para dejar opiniones reales y nosotros contestamos todas las reseñas (positivas y negativas) manteniendo activo tu perfil de Google Maps.",
+      opts: [
+        { label: "💰 Ver precios", to: "precios" },
+        { label: "📲 Consultar por WhatsApp", to: "whatsapp" },
+        { label: "⬅️ Ver otras dudas", to: "inicio" }
+      ]
+    },
+    whatsapp: {
+      msg: "Escríbenos directo al +52 442 712 8200 para revisar el perfil de tu negocio por WhatsApp.",
+      waLink: true,
+      opts: [
+        { label: "⬅️ Volver al menú", to: "inicio" }
+      ]
+    }
+  };
+
+  let cwStarted = false;
+
+  function cwToggleDrawer() {
+    const drawer = document.getElementById("cw-faq-drawer");
+    const isHidden = drawer.classList.contains("hidden");
+    if (isHidden) {
+      drawer.classList.remove("hidden");
+      if (!cwStarted) {
+        cwStarted = true;
+        cwRenderNode("inicio", null);
+      }
+    } else {
+      drawer.classList.add("hidden");
+    }
+  }
+
+  function cwCloseDrawer() {
+    document.getElementById("cw-faq-drawer").classList.add("hidden");
+  }
+
+  function cwRenderNode(key, userText) {
+    const body = document.getElementById("cw-drawer-body");
+    const optsBox = document.getElementById("cw-drawer-options");
+    const node = cwNodes[key];
+    if (!node) return;
+
+    if (userText) {
+      const u = document.createElement("div");
+      u.className = "self-end max-w-[85%] rounded-xl rounded-br-sm bg-google-blue text-white text-xs font-medium px-3 py-2 leading-snug";
+      u.textContent = userText;
+      body.appendChild(u);
+    }
+
+    const b = document.createElement("div");
+    b.className = "self-start max-w-[88%] rounded-xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 leading-relaxed";
+    b.textContent = node.msg;
+    body.appendChild(b);
+    body.scrollTop = body.scrollHeight;
+
+    optsBox.innerHTML = "";
+
+    if (node.waLink) {
+      const a = document.createElement("a");
+      a.href = "https://wa.me/524427128200?text=Hola,%20quiero%20comenzar%20a%20optimizar%20mi%20perfil%20de%20Google%20Maps";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "w-full text-center rounded-xl bg-whatsapp hover:bg-emerald-600 text-white text-xs font-bold py-2 px-3 transition-colors";
+      a.textContent = "Abrir WhatsApp (+52 442 712 8200)";
+      optsBox.appendChild(a);
+    }
+
+    node.opts.forEach((op) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "w-full text-left rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-slate-800 text-xs font-semibold py-2 px-3 cursor-pointer transition-colors";
+      btn.textContent = op.label;
+      btn.onclick = () => cwRenderNode(op.to, op.label);
+      optsBox.appendChild(btn);
+    });
+  }
+</script>
+
+
 
     <script data-goatcounter="https://centroweb.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
