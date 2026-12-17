@@ -435,7 +435,7 @@
                 <div class="py-6 border-b border-slate-700 space-y-4 text-lg text-slate-200 leading-relaxed">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-semibold text-white">
                         <span>Configuración / Setup Inicial (única vez):</span>
-                        <span class="text-google-yellow text-xl">$600 MXN</span>
+                        <span class="text-google-yellow text-xl">$700 MXN</span>
                     </div>
                     
                     <hr class="border-slate-700/50 my-4">
@@ -742,10 +742,10 @@
     /* NIVEL 2: PRECIO (2 subpreguntas propias + salir al menú principal) */
     precio_main: {
       levelLabel: "Precio · Opciones",
-      msg: "El plan mensual es de $350 MXN/mes y la configuración inicial única es de $600 MXN (o el esquema de $12 diarios de referencia). ¿Qué duda tienes sobre el precio?",
+      msg: "El plan mensual es de $350 MXN/mes y la configuración inicial única es de $700 MXN. ¿Qué duda tienes sobre el precio?",
       opts: [
         { label: "¿Incluye reporte mensual y cancelación libre?", to: "prc_reporte" },
-        { label: "¿Qué cubre la configuración inicial de $600?", to: "prc_setup" },
+        { label: "¿Qué cubre la configuración inicial de $700?", to: "prc_setup" },
         { label: "⬅️ Salir al menú principal", to: "menu" }
       ]
     },
@@ -753,7 +753,7 @@
       levelLabel: "Precio · Reporte y cancelación",
       msg: "Sí: incluye un reporte mensual claro de 1 página con el movimiento de reseñas y puedes cancelar o pausar cuando lo desees, sin contratos forzosos.",
       opts: [
-        { label: "¿Qué cubre la configuración inicial de $600?", to: "prc_setup" },
+        { label: "¿Qué cubre la configuración inicial de $700?", to: "prc_setup" },
         { label: "📲 Hablar por WhatsApp", to: "wa_cta", isWa: true },
         { label: "⬅️ Salir al menú principal", to: "menu" }
       ]
